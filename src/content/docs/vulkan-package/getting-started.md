@@ -58,3 +58,4 @@ end;
 
 - [Session data module](/docs/vulkan-package/data-module/): everything the data module can do.
 - [SDL2 windows](/docs/vulkan-package/sdl2-window/): render to an SDL2 window instead of a VCL control.
+- [Stereo and first-person views](/docs/vulkan-package/stereo-and-first-person/): stereo pairs, headset viewers, and flying or walking through a scene.
