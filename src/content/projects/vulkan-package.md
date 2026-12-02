@@ -1,13 +1,13 @@
 ---
 title: Vulkan_Package
 group: vulkan
-summary: An open source Delphi component package for the Vulkan graphics API. Drop components on a form, build a session at design time and see your scene in the IDE.
+summary: An open source Delphi component package for the Vulkan graphics API. Drop components on a form, build a session at design time and see your scene in the IDE, in mono or stereo.
 visibility: public
 repo: https://github.com/JohnHutch123/Vulkan_Package
 license: zlib
 status: active
 tech: [vulkan, delphi, pascal, pasvulkan, vcl, fmx, sdl2, glsl, github]
-keywords: [Vulkan Delphi components, Delphi 3D graphics, PasVulkan, Object Pascal Vulkan, Delphi VCL 3D, open source Delphi package]
+keywords: [Vulkan Delphi components, Delphi 3D graphics, PasVulkan, Object Pascal Vulkan, Delphi VCL 3D, open source Delphi package, Delphi stereo 3D, Vulkan multiview Delphi]
 order: 1
 ---
 
@@ -25,6 +25,8 @@ buffers) in `TComponent` descendants you configure in the Object Inspector.
 - **Design-time preview:** set `Active` to True on any session component to start the session in the IDE. If it can't start, the reason is shown.
 - **Scene and rendering:** scenes, data stores, the single-threaded render engine `TvgRenderEngine_Single`, cameras, lights, HUD and compute.
 - **Interaction:** `TvgToolManager` provides camera orbit, CPU and GPU picking, selection and zoom-to-fit, with virtual hooks for your own tools.
+- **First-person navigation (new):** fly through a scene with W A S D and the mouse, or walk on its surfaces with eye height, step height, slope limits and edge rules. The ground is built from the scene's own triangles.
+- **Stereo (new):** draw both eyes in one Vulkan multiview pass, side by side, top/bottom or as a red/cyan anaglyph, or for a headset viewer with lens correction (Google Cardboard presets). Picking and editing work in either half.
 - **Windows:** VCL (`TvgWindowVCL`), SDL2 (`TvgSDL2Window`) and FireMonkey.
 - **File formats:** OBJ (geometry and materials) and STL (read and write), with a registry that lets you add your own loaders.
 - **Shaders:** hand-built GLSL shaders compiled to SPIR-V with `glslangValidator`.
@@ -40,8 +42,9 @@ begin
 end;
 ```
 
-See [Getting started](/docs/vulkan-package/getting-started/) for installation, and the
-[session data module guide](/docs/vulkan-package/data-module/) for the full design-time workflow.
+See [Getting started](/docs/vulkan-package/getting-started/) for installation, the
+[session data module guide](/docs/vulkan-package/data-module/) for the full design-time workflow, and
+[Stereo and first-person views](/docs/vulkan-package/stereo-and-first-person/) for the new viewing modes.
 
 ## Licence
 

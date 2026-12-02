@@ -5,12 +5,9 @@ description: Get the MuJoCo library and add PasMuJoCo to a Delphi or Free Pascal
 order: 1
 ---
 
-> PasMuJoCo is a work in progress. The header translation and wrapper classes are being written now, so
-> the API below may change.
-
 ## 1. Get MuJoCo
 
-PasMuJoCo loads the MuJoCo shared library at run time. Download a 3.x release from the
+PasMuJoCo loads the MuJoCo shared library at run time. Download the 4.0.1 release from the
 [MuJoCo releases page](https://github.com/google-deepmind/mujoco/releases):
 
 - **Windows:** `mujoco-<version>-windows-x86_64.zip`. Put `bin\mujoco.dll` next to your executable or on `PATH`.
@@ -24,10 +21,11 @@ git clone https://github.com/JohnHutch123/PasMuJoCo.git
 
 | Folder | Contents |
 |---|---|
-| `src/` | `PasMuJoCo.inc` (shared defines) and `PasMuJoCo.pas` (C API translation and loader) |
+| `src/` | `PasMuJoCo.inc` (shared defines), `PasMuJoCo.pas` (C API translation and loader) and `PasMuJoCoClasses.pas` (`TMjModel`, `TMjData`) |
 | `packages/Delphi12/`, `packages/Delphi13/` | Runtime packages |
-| `samples/` | Small console programs |
-| `tests/` | Record-layout and smoke tests |
+| `samples/HelloMuJoCo/` | The smallest useful program: PD control of a pendulum |
+| `tests/` | Record-layout, smoke and wrapper-class tests |
+| `tools/` | The header generator |
 
 ## 3. Use it
 
@@ -40,6 +38,37 @@ project's search path. `{$LIBSUFFIX AUTO}` gives each IDE its own BPL (`PasMuJoC
 ### Free Pascal (Linux x86_64)
 
 Add `-Fusrc -Fisrc` to your `fpc` command line, or add `src` to your Lazarus project's unit paths.
+
+### A first program
+
+```pascal
+uses
+  PasMuJoCo, PasMuJoCoClasses;
+
+var
+  Model: TMjModel;
+  Data: TMjData;
+begin
+  MuJoCoInitialize;                    // load the library and set up error handling
+  Model := TMjModel.CreateFromXML('pendulum.xml');
+  try
+    Data := TMjData.Create(Model);
+    try
+      while Data.Time < 1.0 do
+        Data.Step;
+      WriteLn('angle ', Data.QPos[0]:0:3);
+    finally
+      Data.Free;
+    end;
+  finally
+    Model.Free;
+  end;
+end.
+```
+
+`MuJoCoInitialize` loads the library (raising `EMuJoCo` with the reason if it can't), masks floating-point
+exceptions as MuJoCo's C code expects, and turns MuJoCo's fatal errors into `EMuJoCo` exceptions instead of
+ending the process. Call `MuJoCoMaskFPUExceptions` at the start of any other thread that runs MuJoCo.
 
 ## How loading works
 

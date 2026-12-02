@@ -1,13 +1,13 @@
 ---
 title: Vulkan_Package_PRO
 group: vulkan
-summary: Commercial extensions for Vulkan_Package. Adds CAD and 3D file formats, interactive editing with undo and redo, particles, a multi-threaded renderer and a shader builder.
+summary: Commercial extensions for Vulkan_Package. Adds CAD and 3D file formats, interactive editing with undo and redo, particles, a multi-threaded renderer, a shader builder and live MuJoCo physics views.
 visibility: private
 license: Commercial
 status: active
 enquire: Enquire about a PRO licence
-tech: [vulkan, delphi, pascal, pasvulkan, gltf, glsl]
-keywords: [Delphi CAD components, Delphi DXF DWG, Delphi glTF loader, Delphi STEP import, Vulkan 3D editing Delphi, Delphi particle system]
+tech: [vulkan, delphi, pascal, pasvulkan, gltf, glsl, mujoco]
+keywords: [Delphi CAD components, Delphi DXF DWG, Delphi glTF loader, Delphi STEP import, Vulkan 3D editing Delphi, Delphi particle system, MuJoCo visualisation Delphi]
 order: 2
 ---
 
@@ -25,9 +25,11 @@ rewriting it.
 - **Editing tools:** `TvgEditToolManager` adds tools for adding lines, selecting, moving, editing vertices and deleting, with undo and redo, snapping and work planes.
 - **CAD and 3D file formats:** read and write glTF 2.0, DXF, COLLADA, USD (text), PLY, 3DS and VRML/X3D; read STEP and IES photometric files; DWG through the ODA File Converter.
 - **Particle systems:** `TvgParticleSystem` with its own GPU shaders.
-- **Multi-threaded rendering:** a renderer that records on its own threads, and OmniThreadLibrary integration.
-- **Shader builder:** a component and a desktop app for building shaders.
+- **Multi-threaded rendering:** a renderer that records on its own threads, and OmniThreadLibrary integration. It draws stereo pairs too.
+- **Shader builder:** a component and a desktop app for building shaders, including the stereo variants a window needs to draw both eyes.
 - **Computational geometry:** natural neighbour interpolation, Delaunay display and spring systems.
+- **Walk on terrain (new):** `TvgDelaunayGround` lets the first-person walk mode follow a Delaunay surface, such as survey or terrain data, at full survey-coordinate precision.
+- **MuJoCo physics views (new):** `TvgMuJoCoView` draws a running [MuJoCo](https://mujoco.org) simulation, loaded through [PasMuJoCo](/projects/robotics/pasmujoco/), in a Vulkan scene and steps it in real time. A pendulum sample shows push, motor, pause and reset.
 
 ## File formats
 
@@ -49,7 +51,7 @@ command picks it up by file extension.
 
 ## Requirements
 
-Delphi 12 or 13, and Vulkan_Package installed. The multi-threaded renderer needs OmniThreadLibrary.
+Delphi 12 or 13, and Vulkan_Package installed. The multi-threaded renderer needs OmniThreadLibrary. MuJoCo views need PasMuJoCo and the MuJoCo library (Win64).
 
 ## Licensing
 

@@ -32,9 +32,12 @@ Add Platform*.
 |---|---|
 | `DragTree.dpr`, `DragTree.dproj` | Project |
 | `MainForm.pas`, `MainForm.fmx` | Tree drawing, timing and user interface |
+| `CarSim.pas` | The car and race simulation behind the time slip |
+| `Tests/CarSimTest.dpr` | Console program that checks every preset car against real-world times |
+| `firmware/` | Board code for the optional foot-pedal sensors |
 | `Icons/` | App icons for Android, iOS, macOS and Windows |
 | `PrivacyInfo.xcprivacy` | Apple privacy manifest |
-| `docs/` | Step-by-step App Store and Google Play publishing guides |
+| `docs/` | App Store and Google Play publishing guides, a guide to test builds on phones, and the pedal sensor build |
 
 ## Store submission
 
