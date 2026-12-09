@@ -7,20 +7,23 @@
 // The source files have solid backgrounds; this script removes them (keeping
 // smooth edges) and writes:
 //   public/images/logo-light.png  public/images/logo-dark.png   transparent wordmarks
-//   public/images/logo-512.png    square icon on white (iPhone home screen)
-//   public/favicon.png            48x48 browser tab icon
+//
+// The browser-tab icon is drawn separately in assets/logo/icon.svg (the logo's
+// header wordmark is too wide to read at 16 px), and this script writes:
+//   public/favicon.svg            browser tab icon (modern browsers)
+//   public/favicon.ico            16, 32 and 48 px tab icon (older browsers, bookmarks)
+//   public/apple-touch-icon.png   180x180 iPhone/iPad home-screen icon
+//   public/images/icon-512.png    512x512 icon (Android, search results)
 //   public/images/og.png          1200x630 link-preview card
 import sharp from 'sharp';
 import { fileURLToPath } from 'node:url';
+import { readFile, writeFile } from 'node:fs/promises';
 
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 const SRC_LIGHT = here('../assets/logo/logo-light-source.png');
 const SRC_DARK = here('../assets/logo/logo-dark-source.png');
+const SRC_ICON = here('../assets/logo/icon.svg');
 const OUT = (p) => here(`../public/${p}`);
-
-// The square icon uses the last letters of the light logo: 3 = "vïs".
-// (Letters that touch, like "ta", count as one, so counting from the end is reliable.)
-const MARK_LAST_LETTERS = 3;
 
 /** Turn the background colour (read from the top-left pixel) into transparency. */
 async function removeBackground(file) {
@@ -57,43 +60,35 @@ for (const [name, buf] of [['logo-light', light], ['logo-dark', dark]]) {
   console.log(`images/${name}.png ${out.width}x${out.height}`);
 }
 
-// Square mark: crop "vïs" (the last letters of "datavis") from the transparent
-// light logo, found by looking for the gaps between letters above the underline.
-const { data: px, info: pi } = await sharp(light).raw().toBuffer({ resolveWithObject: true });
-const opaque = (x, y) => px[(y * pi.width + x) * 4 + 3] > 40;
-let underlineTop = pi.height;
-for (let y = pi.height - 1; y >= 0; y--) {
-  let n = 0;
-  for (let x = 0; x < pi.width; x++) if (opaque(x, y)) n++;
-  if (n > pi.width * 0.6) underlineTop = y;
-  else if (underlineTop < pi.height) break;
-}
-const letters = [];
-let start = -1;
-for (let x = 0; x < pi.width; x++) {
-  let ink = false;
-  for (let y = 0; y < underlineTop - 2 && !ink; y++) ink = opaque(x, y);
-  if (ink && start < 0) start = x;
-  if (!ink && start >= 0) { letters.push([start, x]); start = -1; }
-}
-if (start >= 0) letters.push([start, pi.width]);
-if (letters.length < MARK_LAST_LETTERS) throw new Error(`Found ${letters.length} letters in the logo; adjust MARK_LAST_LETTERS`);
-const markLeft = Math.max(0, letters[letters.length - MARK_LAST_LETTERS][0] - 4);
-const markBuf = await sharp(light)
-  .extract({ left: markLeft, top: 0, width: pi.width - markLeft, height: pi.height })
-  .trim({ threshold: 1 })
-  .png()
-  .toBuffer();
-
-async function squareIcon(size, pad) {
-  const inner = await sharp(markBuf).resize({ width: size - pad * 2, height: size - pad * 2, fit: 'inside' }).toBuffer();
-  return sharp({ create: { width: size, height: size, channels: 4, background: '#ffffff' } })
-    .composite([{ input: inner, gravity: 'centre' }])
-    .png();
-}
-await (await squareIcon(512, 72)).toFile(OUT('images/logo-512.png'));
-await (await squareIcon(48, 4)).toFile(OUT('favicon.png'));
-console.log('images/logo-512.png 512x512, favicon.png 48x48');
+// Browser-tab and home-screen icons, from assets/logo/icon.svg.
+const iconSvg = await readFile(SRC_ICON);
+const iconPng = (size) => sharp(iconSvg, { density: 72 * (size / 32) * 4 }).resize(size, size).png({ compressionLevel: 9 }).toBuffer();
+await writeFile(OUT('favicon.svg'), iconSvg);
+// favicon.ico: a header plus one PNG per size (supported by every current browser).
+const icoSizes = [16, 32, 48];
+const pngs = await Promise.all(icoSizes.map(iconPng));
+const header = Buffer.alloc(6 + 16 * pngs.length);
+header.writeUInt16LE(0, 0);
+header.writeUInt16LE(1, 2);
+header.writeUInt16LE(pngs.length, 4);
+let offset = header.length;
+pngs.forEach((png, i) => {
+  const e = 6 + 16 * i;
+  header.writeUInt8(icoSizes[i], e);
+  header.writeUInt8(icoSizes[i], e + 1);
+  header.writeUInt16LE(1, e + 4); // colour planes
+  header.writeUInt16LE(32, e + 6); // bits per pixel
+  header.writeUInt32LE(png.length, e + 8);
+  header.writeUInt32LE(offset, e + 12);
+  offset += png.length;
+});
+await writeFile(OUT('favicon.ico'), Buffer.concat([header, ...pngs]));
+// Home-screen icons are square: iOS and Android round the corners themselves.
+const squareSvg = Buffer.from(iconSvg.toString().replace(/ rx="[\d.]+"/, ''));
+const square = (size) => sharp(squareSvg, { density: 72 * (size / 32) * 2 }).resize(size, size).flatten({ background: '#0001ff' }).png({ compressionLevel: 9 });
+await square(180).toFile(OUT('apple-touch-icon.png'));
+await square(512).toFile(OUT('images/icon-512.png'));
+console.log('favicon.svg, favicon.ico (16/32/48), apple-touch-icon.png 180x180, images/icon-512.png 512x512');
 
 // Link-preview card.
 const lines = ['Graphics, simulation and', 'engineering software'];

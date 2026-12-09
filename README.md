@@ -29,7 +29,8 @@ npm run build    # checks every page and writes the finished site to dist/
 | Documentation | `src/content/docs/<project>/*.md` |
 | Store apps | `src/content/apps/*.md` |
 | Logo | Replace `assets/logo/logo-light-source.png` (logo on white) and `logo-dark-source.png` (logo on a dark background), then run `npm run images` |
-| Link-preview image, favicon, square icon | `scripts/make-images.mjs` (writes `public/images/og.png`, `logo-light.png`, `logo-dark.png`, `logo-512.png` and `public/favicon.png`) |
+| Browser-tab icon (favicon) | Edit `assets/logo/icon.svg`, then run `npm run images` (writes `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png` and `public/images/icon-512.png`) |
+| Link-preview image, header logos | `scripts/make-images.mjs` (writes `public/images/og.png`, `logo-light.png` and `logo-dark.png`) |
 | Search-engine data (structured data) | `src/lib/schema.ts`; per project `keywords:` |
 | Colours and fonts | top of `src/styles/global.css` |
 | Technology badges | `src/data/tech.ts` |
