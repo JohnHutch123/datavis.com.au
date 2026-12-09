@@ -1,8 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- Browser-tab icon: the "vi" of the logo with its underline, on the logo blue. Run `npm run images` after editing. -->
+  <!-- Browser-tab icon: "dv" with the logo's fading dots and underline, on the logo blue. Run `npm run images` after editing. -->
   <rect width="32" height="32" rx="7" fill="#0001ff"/>
-  <path d="M6.5 8.5 L12.5 20.5 L18.5 8.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M24.5 13 V20.5" fill="none" stroke="#f5b800" stroke-width="3.4" stroke-linecap="round"/>
-  <circle cx="24.5" cy="7.8" r="2.1" fill="#f5b800"/>
-  <path d="M5.5 25.5 H26.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="9" cy="16.3" r="4.1" fill="none" stroke="#fff" stroke-width="3"/>
+  <path d="M13.1 6.5 V21" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M17.8 12 L22.4 21 L27 12" fill="none" stroke="#f5b800" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="17.8" cy="6.8" r="1.15" fill="#f9f1db"/>
+  <circle cx="20.87" cy="6.8" r="1.15" fill="#f1dc9d"/>
+  <circle cx="23.93" cy="6.8" r="1.15" fill="#eaca6d"/>
+  <circle cx="27" cy="6.8" r="1.15" fill="#f5b800"/>
+  <path d="M5 25.5 H27" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
 </svg>
