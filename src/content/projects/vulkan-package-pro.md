@@ -1,13 +1,13 @@
 ---
 title: Vulkan_Package_PRO
 group: vulkan
-summary: Commercial extensions for Vulkan_Package. Adds CAD and 3D file formats, interactive editing with undo and redo, particles, a multi-threaded renderer, a shader builder and live MuJoCo physics views.
+summary: Commercial extensions for Vulkan_Package. Adds CAD and 3D file formats, interactive editing with undo and redo, particles, a multi-threaded renderer, a shader builder, live MuJoCo physics views and PDF output for printed pages.
 visibility: private
 license: Commercial
 status: active
 enquire: Enquire about a PRO licence
 tech: [vulkan, delphi, pascal, pasvulkan, gltf, glsl, mujoco]
-keywords: [Delphi CAD components, Delphi DXF DWG, Delphi glTF loader, Delphi STEP import, Vulkan 3D editing Delphi, Delphi particle system, MuJoCo visualisation Delphi]
+keywords: [Delphi CAD components, Delphi DXF DWG, Delphi glTF loader, Delphi STEP import, Vulkan 3D editing Delphi, Delphi particle system, MuJoCo visualisation Delphi, Delphi PDF writer]
 order: 2
 ---
 
@@ -28,8 +28,10 @@ rewriting it.
 - **Multi-threaded rendering:** a renderer that records on its own threads, and OmniThreadLibrary integration. It draws stereo pairs too.
 - **Shader builder:** a component and a desktop app for building shaders, including the stereo variants a window needs to draw both eyes.
 - **Computational geometry:** natural neighbour interpolation, Delaunay display and spring systems.
-- **Walk on terrain (new):** `TvgDelaunayGround` lets the first-person walk mode follow a Delaunay surface, such as survey or terrain data, at full survey-coordinate precision.
-- **MuJoCo physics views (new):** `TvgMuJoCoView` draws a running [MuJoCo](https://mujoco.org) simulation, loaded through [PasMuJoCo](/projects/robotics/pasmujoco/), in a Vulkan scene and steps it in real time. A pendulum sample shows push, motor, pause and reset.
+- **Walk on terrain:** `TvgDelaunayGround` lets the first-person walk mode follow a Delaunay surface, such as survey or terrain data, at full survey-coordinate precision.
+- **MuJoCo physics views:** `TvgMuJoCoView` draws a running [MuJoCo](https://mujoco.org) simulation, loaded through [PasMuJoCo](/projects/robotics/pasmujoco/), in a Vulkan scene and steps it in real time. A pendulum sample shows push, motor, pause and reset.
+- **PDF output (new):** write print-ready PDF pages in paper millimetres: lines, rectangles, polylines, circles and curves with dashes and colours, text in the standard PDF fonts (measured, aligned and rotated), and compressed images. It takes the public package's high-resolution scene capture a band at a time, so a large sheet never has to sit in memory, and it will be the output for the planned page layout (paperspace) tools.
+- **Smoother particles (new):** tighter GPU synchronisation for particle systems and quicker draw preparation in the multi-threaded renderer.
 
 ## File formats
 

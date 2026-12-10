@@ -18,7 +18,17 @@ order: 1
 git clone https://github.com/JohnHutch123/Vulkan_Package.git
 ```
 
-Run `SetupDependencies.bat` to fetch the dependencies at the tested versions.
+Run `SetupDependencies.bat` to fetch the dependencies at the tested versions. PasVulkan goes in a folder
+named `Vulkan` beside the repository. Every project and package uses relative paths, so the parent folder
+and drive don't matter:
+
+```
+<parent>\Vulkan               PasVulkan
+<parent>\Vulkan_Package       this repository
+<parent>\Vulkan_Package_PRO   optional, the PRO extras
+```
+
+The same layout works as git submodules inside another repository.
 
 ## 2. Build and install the packages
 
@@ -59,3 +69,4 @@ end;
 - [Session data module](/docs/vulkan-package/data-module/): everything the data module can do.
 - [SDL2 windows](/docs/vulkan-package/sdl2-window/): render to an SDL2 window instead of a VCL control.
 - [Stereo and first-person views](/docs/vulkan-package/stereo-and-first-person/): stereo pairs, headset viewers, and flying or walking through a scene.
+- [High-resolution capture](/docs/vulkan-package/high-resolution-capture/): save a scene at print resolution.

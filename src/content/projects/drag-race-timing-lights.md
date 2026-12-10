@@ -37,7 +37,7 @@ order: 1
 
 Drag Race Timing Lights (shown on phones as **Drag Tree**) simulates a drag racing starting tree so you can
 practise your launches anywhere. Version 2.0 goes further: after the launch both cars race down the track
-and you get a full time slip. It is a Delphi 12 FireMonkey app for iPhone and Android, and also runs on
+and you get a full time slip. Version 2.1 keeps every run and lets you save the time slips you want to keep. It is a Delphi 12 FireMonkey app for iPhone and Android, and also runs on
 Windows.
 
 ## Features
@@ -51,7 +51,10 @@ Windows.
 - **Race and track:** 1/8 mile, 1000 ft or 1/4 mile, on a prepped strip, dry street or in the wet. Metric or imperial units.
 - **Bracket racing:** handicap starts with dial-ins and break-out rules.
 - **Two modes:** Reaction time for pure starting practice, or Elapsed time for full races.
-- **History and stats** of your runs, saved on your device.
+- **History and stats (new in 2.1):** every run is kept between app starts, with its reaction and elapsed time, including red lights, stalls and stopped runs. Open **ALL** to see every run with its date and result.
+- **Save time slips (new in 2.1):** keep the slips you want with the Save button; saved runs carry a SLIP badge and open the slip again with a tap.
+- **Gear and revs:** with manual throttle, the pad shows engine rpm and the gear you're in, such as 4500rpm (3).
+- **Easier car setup (new in 2.1):** type power, weight, gears, final drive, shift point and launch or stall rpm on the number pad, or use - and +.
 - **Private:** no account, no ads, no tracking, works offline.
 
 ## Reaction times
@@ -72,5 +75,5 @@ real-world times.
 
 ## Download
 
-Version 2.0 is being prepared for the App Store and Google Play. See the [Drag Tree app page](/apps/drag-tree/)
+Version 2.1 is being prepared for the App Store and Google Play, with fixes from Google Play testers. See the [Drag Tree app page](/apps/drag-tree/)
 for download links, support and privacy information.
