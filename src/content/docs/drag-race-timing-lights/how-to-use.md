@@ -25,7 +25,7 @@ Tap the **gear** button to open Settings. It has three tabs, and your settings a
 |---|---|
 | **Mode** | **Reaction time** ends the run once you launch. **Elapsed time** races both cars to the line. |
 | **Race** | 1/8 mile, 1000 ft or 1/4 mile. |
-| **Car** | Opens the Car screen: pick one of ten presets, then change power, weight, drive (RWD, FWD or AWD), turbo, tyres, gears, final drive, shift point and launch rpm (manual) or stall speed (automatic). The bottom line shows the best run the car can do. |
+| **Car** | Opens the Car screen: pick one of ten presets, then change power, weight, drive (RWD, FWD or AWD), turbo, tyres, gears, final drive, shift point and launch rpm (manual) or stall speed (automatic). Tap a value to type it on the number pad, or use - and +. The bottom line shows the best run the car can do. |
 | **Track** | Prepped strip, dry street or wet. Less grip means more wheelspin. |
 | **Units** | kW, kg and km/h, or hp, lb and mph. |
 | **Handicap (dial-in)** | Bracket racing: enter a dial-in for you and the other lane. The faster car's tree is held back by the difference. |
@@ -35,7 +35,7 @@ Tap the **gear** button to open Settings. It has three tabs, and your settings a
 | Setting | Options |
 |---|---|
 | **Pedal input** | **On-screen pads**, or **Foot sensors**: keyboard keys B (brake), T (throttle) and C (clutch), from any keyboard or a home-made pressure-pad board. |
-| **Throttle** | **Manual** adds a **THROTTLE** pedal you hold for full revs. The pad fills up like a rev meter. |
+| **Throttle** | **Manual** adds a **THROTTLE** pedal you hold for full revs. The pad fills up like a rev meter and shows the revs and gear, such as 4500rpm (3): 1 while staged, then the gear the car is in on the run, and N otherwise. |
 | **Transmission** | **Manual** adds a **CLUTCH** pedal. Stop on the brake with the clutch out and the engine stalls. |
 
 ## The pedals
@@ -68,8 +68,15 @@ Your reaction time is measured from when the green is due to the moment you let 
 | 0.100 and up | Late |
 
 If you red-light, your red bulb lights and the tree carries on for the other lane, and you lose the race.
-In Reaction time mode History lists your reaction times; in Elapsed time mode it lists your elapsed times,
-or DNF if you didn't finish.
+
+## History and time slips
+
+The History box shows your latest runs with their reaction time and elapsed time. Red lights (including too
+far forward), stalls and stopped runs are kept too, with whatever times they reached. History is saved on
+your device and kept between app starts.
+
+Press **ALL** to open every run, with its date and time, reaction time, elapsed time and result. To keep a time
+slip, press **Save** on it; saved runs show a **SLIP** badge, and tapping one shows its slip again.
 
 ## Bracket racing
 
@@ -80,7 +87,7 @@ dial-in is a **break out** and loses. If both cars break out, the one that broke
 ## Buttons
 
 **Start** runs the tree (or press **Enter** on Windows), **Stop** aborts a run (press it again to clear the
-lights), the **gear** opens Settings, and **Clear** wipes the history and stats.
+lights), the **gear** opens Settings, and **Clear** wipes the history and stats after asking you to confirm.
 
 ## Timing accuracy
 

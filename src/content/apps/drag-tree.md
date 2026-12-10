@@ -26,22 +26,25 @@ faq:
   - q: What does TOO FAR FORWARD mean?
     a: Your car rolled right through the stage beam. Ease off the brake more gently when staging, or use Auto staging.
   - q: How do I clear my history?
-    a: Press Clear on the main screen. This wipes the history and stats on your device.
+    a: Press Clear on the main screen and confirm. This wipes the history, saved time slips and stats on your device.
+  - q: Can I keep a time slip?
+    a: Yes. Press Save on the time slip. In History, press ALL to see every run. Runs with a saved slip show a SLIP badge, and tapping one shows its slip again.
 order: 1
 ---
 
 ## About the app
 
 Drag Tree simulates a drag racing starting tree so you can practise your launches anywhere. In version 2.0
-both cars then race down the track, and the first to the line wins.
+both cars then race down the track, and the first to the line wins. Version 2.1 keeps your full run history
+and lets you save time slips.
 
 - **Pro or Sportsman tree** with realistic amber and green timing, adjustable tree speed and start delay.
 - **Staging** with pre-stage and stage beams, deep staging and a too-far-forward fault.
 - **Pedals:** brake, plus optional clutch and throttle. Bog it, stall it or spin the tyres just like the real thing. Optional foot sensors through keyboard keys.
 - **Race down the track** with a full time slip: reaction, 60 ft, 330 ft, 1/8 mile, 1000 ft and 1/4 mile times and speeds.
-- **Set up your car** from ten presets, then change power, weight, drive, tyres and gearing. Race 1/8 mile, 1000 ft or 1/4 mile on a prepped, dry or wet track.
+- **Set up your car** from ten presets, then type or step power, weight, drive, tyres and gearing. Race 1/8 mile, 1000 ft or 1/4 mile on a prepped, dry or wet track.
 - **Bracket racing** with dial-ins and break-out rules.
-- **History and stats** of your runs.
+- **History and stats** of every run, kept between app starts, with saved time slips.
 - **Private:** no account, no ads, no tracking, works offline.
 
 See [How to use Drag Tree](/docs/drag-race-timing-lights/how-to-use/) for a full guide.
