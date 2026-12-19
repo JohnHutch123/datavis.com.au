@@ -75,5 +75,5 @@ real-world times.
 
 ## Download
 
-Version 2.1 is being prepared for the App Store and Google Play, with fixes from Google Play testers. See the [Drag Tree app page](/apps/drag-tree/)
-for download links, support and privacy information.
+Drag Tree is on the App Store and Google Play. Use the buttons below to go straight to the app in
+each store. The [Drag Tree app page](/apps/drag-tree/) has support and privacy information.

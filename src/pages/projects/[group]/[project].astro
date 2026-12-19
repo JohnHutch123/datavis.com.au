@@ -3,6 +3,7 @@ import { getEntry, render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import TechBadges from '../../../components/TechBadges.astro';
 import Screenshots from '../../../components/Screenshots.astro';
+import StoreButtons from '../../../components/StoreButtons.astro';
 import { site } from '../../../site.config';
 import { project as schemaProject, breadcrumbs } from '../../../lib/schema';
 import { getProjects, getDocs, getApps, groupUrl, projectUrl, docUrl, appUrl, statusLabel } from '../../../lib/content';
@@ -59,6 +60,9 @@ const schema = [
       )}
       <Screenshots items={p.data.screenshots} />
       <Content />
+      {apps.filter((a) => a.data.appStoreUrl || a.data.playStoreUrl).map((a) => (
+        <StoreButtons appStoreUrl={a.data.appStoreUrl} playStoreUrl={a.data.playStoreUrl} />
+      ))}
     </article>
     <aside class="side">
       {toc.length > 1 && (
