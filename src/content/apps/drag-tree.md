@@ -4,9 +4,8 @@ summary: Practise your drag racing launch on a realistic Pro or Sportsman starti
 project: drag-race-timing-lights
 platforms: [iOS, Android]
 category: SportsApplication
-# Add the store links once the app is live:
 # appStoreUrl: https://apps.apple.com/app/id0000000000
-# playStoreUrl: https://play.google.com/store/apps/details?id=com.johnhutch123.DragTree
+playStoreUrl: https://play.google.com/store/apps/details?id=com.johnhutch123.DragTree
 privacy:
   updated: 2026-10-21
   collectsData: false
