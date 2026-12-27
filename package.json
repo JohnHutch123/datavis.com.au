@@ -10,7 +10,8 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "images": "node scripts/make-images.mjs"
+    "images": "node scripts/make-images.mjs",
+    "import-doc": "node scripts/import-doc.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.5.1",

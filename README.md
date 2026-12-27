@@ -44,6 +44,7 @@ The file name becomes the URL, so use lower case with hyphens (`my-project.md`).
 - **Add a project:** copy `templates/project.md` to `src/content/projects/<name>.md` and set `group:` to the name of a file in `src/content/groups/`. The page appears at `/projects/<group>/<name>/`.
 - **Add a group:** copy `templates/group.md` to `src/content/groups/<name>.md`.
 - **Add documentation:** create `src/content/docs/<project>/<page>.md` (see `templates/doc.md`). `order:` sets the order in the sidebar. Pages appear at `/docs/<project>/<page>/`.
+- **Add an HTML document as documentation:** run `npm run import-doc -- <file.html> <project> <page>`, for example `npm run import-doc -- ..\Vulkan_Package\Docs\Render_Process.html vulkan-package render-process --order 6 --description "One line"`. It writes `src/content/docs/<project>/<page>.md` in the site's own style and points links to source files at GitHub. Read the page before publishing it, and take out anything about a private repository.
 - **Add an app:** copy `templates/app.md` to `src/content/apps/<name>.md`.
 - **Hide something without deleting it:** add `draft: true`. Drafts show in `npm run dev` but are not published.
 - **Remove something:** delete the file. If other content links to it, `npm run build` tells you.
