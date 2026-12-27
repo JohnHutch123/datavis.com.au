@@ -155,6 +155,7 @@ a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .side a[aria-current='page'] { font-weight: 700; color: var(--text); }
 .prose { max-width: 50rem; }
 .prose > :first-child { margin-top: 0; }
+.prose :is(h2, h3, h4) { scroll-margin-top: 80px; } /* clear the sticky header */
 .prose img { border-radius: 10px; border: 1px solid var(--line); }
 .prose li { margin: 0.25rem 0; }
 
@@ -176,6 +177,7 @@ a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
 @media (min-width: 720px) { .split { grid-template-columns: 1fr 1fr; } }
 .split > div { padding: 0.8rem; border: 1px dashed var(--line); border-radius: 8px; }
 .table-wrap { overflow-x: auto; }
+.prose :is(p, li) > code { overflow-wrap: anywhere; }
 .swim { display: table; min-width: 760px; font-size: 0.85rem; }
 
 /* Store buttons */

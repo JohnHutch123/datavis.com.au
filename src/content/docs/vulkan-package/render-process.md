@@ -3,6 +3,7 @@ title: Render process
 project: vulkan-package
 order: 6
 description: "How Vulkan_Package draws a frame, from the repaint request to the screen: data stores, lighting, shadows, synchronisation, the HUD and performance."
+# The PRO notice at the start of section 8 was added by hand. Put it back if you re-import this page.
 ---
 
 <p>Source snapshots: base <code>686e913</code>, PRO <code>10a97ae</code>, and the inspected working trees. This guide covers the base renderer, PRO's comm-thread renderer, shared DataStore/HUD infrastructure and source-based efficiency opportunities.</p>
@@ -74,6 +75,8 @@ description: "How Vulkan_Package draws a frame, from the repaint request to the 
 <p>Descriptor, buffer and pipeline lifetime must outlast both command recording and GPU execution. A pass list describes order; recording a pass does not itself submit or finish it.</p>
 
 ## 8. PRO rendering and the threaded renderer
+
+<p class="notice"><strong>Vulkan_Package_PRO</strong> is the commercial extension to this package. It adds multi-threaded rendering, CAD and 3D file formats, editing tools with undo and redo, particles, a shader builder and PDF output. <a href="/projects/vulkan/vulkan-package-pro/">See what PRO adds, or enquire about a licence</a>.</p>
 
 <p>PRO extends the base package rather than replacing its GPU storage and window system. Loaders, scene models, edit tools and shader generation add content and resources. The renderer chosen by the application determines how that content is recorded. A PRO scene can use the base <code>TvgRenderEngine_Single</code>; importing PRO does not automatically make rendering threaded.</p>
 <p>The concrete threaded implementation discussed here is <strong><code>TvgCommThread_RenderEngine</code></strong>, in PRO's <code>Samples/Renderers/Vulkan_Renderer_CommThread.pas</code>, with queue infrastructure in <code>CommThread.pas</code>. Source snapshot: PRO <code>10a97ae</code>. The separate <code>TvgOMNIRenderer</code> in <code>RunTime_Src/Vulkan_OMNIThread_Renderer.pas</code> contains substantial stub/empty methods in this checkout; it should not be treated as an equivalent complete rendering implementation.</p>

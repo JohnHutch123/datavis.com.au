@@ -25,7 +25,7 @@ rewriting it.
 - **Editing tools:** `TvgEditToolManager` adds tools for adding lines, selecting, moving, editing vertices and deleting, with undo and redo, snapping and work planes.
 - **CAD and 3D file formats:** read and write glTF 2.0, DXF, COLLADA, USD (text), PLY, 3DS and VRML/X3D; read STEP and IES photometric files; DWG through the ODA File Converter.
 - **Particle systems:** `TvgParticleSystem` with its own GPU shaders.
-- **Multi-threaded rendering:** a renderer that records on its own threads, and OmniThreadLibrary integration. It draws stereo pairs too.
+- **Multi-threaded rendering:** a renderer that records on its own threads, and OmniThreadLibrary integration. It draws stereo pairs too. See [how the threaded renderer works](/docs/vulkan-package/render-process/#8-pro-rendering-and-the-threaded-renderer).
 - **Shader builder:** a component and a desktop app for building shaders, including the stereo variants a window needs to draw both eyes.
 - **Computational geometry:** natural neighbour interpolation, Delaunay display and spring systems.
 - **Walk on terrain:** `TvgDelaunayGround` lets the first-person walk mode follow a Delaunay surface, such as survey or terrain data, at full survey-coordinate precision.
