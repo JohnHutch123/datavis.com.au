@@ -46,9 +46,10 @@ end;
 ```
 
 See [Getting started](/docs/vulkan-package/getting-started/) for installation, the
-[session data module guide](/docs/vulkan-package/data-module/) for the full design-time workflow, and
-[Stereo and first-person views](/docs/vulkan-package/stereo-and-first-person/) for the viewing modes, and
-[High-resolution capture](/docs/vulkan-package/high-resolution-capture/) for print and large images.
+[session data module guide](/docs/vulkan-package/data-module/) for the full design-time workflow,
+[Stereo and first-person views](/docs/vulkan-package/stereo-and-first-person/) for the viewing modes,
+[High-resolution capture](/docs/vulkan-package/high-resolution-capture/) for print and large images, and
+[Render process](/docs/vulkan-package/render-process/) for how a frame is drawn, with diagrams.
 
 ## Licence
 
